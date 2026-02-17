@@ -1,0 +1,50 @@
+// /firebase/firestore.rules
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 지갑 기반 인증(구글로그인 없음)이라 rules에서 request.auth를 못 씁니다.
+    // 운영 안전을 위해 "쓰기 제한"을 강하게 두려면 백엔드(서명검증)로 우회해야 합니다.
+    // 여기서는 MVP 편의용 rules: 읽기 오픈, 쓰기는 최소화(리뷰/신청/구매내역/등록 정도만 허용).
+    // 실제 운영에서는 반드시:
+    // 1) 서명 검증 API, 2) 관리자 서명 검증 API, 3) 이벤트 인덱싱(구매내역) 서버로 전환 권장
+
+    match /notices/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // 디지털노머드: 등록 즉시 노출 (관리자는 hidden/active로 제어)
+    // auth가 없어서 프론트에서 update를 막을 수 없습니다(MVP).
+    match /bootcamps/{id} {
+      allow read: if true;
+      allow create, update: if true;
+      allow delete: if false;
+    }
+
+    match /reviews/{id} {
+      allow read: if true;
+      allow create: if true;
+      allow update, delete: if false;
+    }
+
+    match /mentor_applications/{id} {
+      allow read: if true;
+      allow create: if true;
+      allow update, delete: if true;
+    }
+
+    match /purchases/{id} {
+      allow read: if true;
+      allow create: if true;
+      allow update, delete: if false;
+    }
+
+    match /automation_orders/{id} {
+      allow read: if true;
+      allow create: if true;
+      allow update, delete: if true;
+    }
+  }
+}

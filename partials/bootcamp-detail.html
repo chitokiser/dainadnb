@@ -1,0 +1,201 @@
+<!-- /bootcamp-detail.html -->
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Daina · 디지털노머드 상세</title>
+
+  <link rel="stylesheet" href="./assets/css/app.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script defer src="./assets/js/config.js"></script>
+  <script defer src="./assets/js/firebase.js"></script>
+  <script defer src="./assets/js/wallet.js"></script>
+  <script defer src="./assets/js/platform.js"></script>
+  <script defer src="./assets/js/ui-pay.js"></script>
+  <script defer src="./assets/js/partials.js"></script>
+
+  <script  defer src="./assets/js/bootcampDetailPage.js"></script>
+</head>
+<body>
+  <div class="page">
+    <div id="site-header"></div>
+
+    <main class="main">
+      <section class="card" id="detailBox">
+        <div class="row between">
+          <h1 class="h1" id="title">-</h1>
+          <div class="row gap">
+            <button class="btn btn-ghost" id="btnConnect">지갑연결</button>
+            <button class="btn hide" id="btnEdit" type="button">수정</button>
+            <a class="btn btn-ghost" href="./bootcamp.html">목록</a>
+          </div>
+        </div>
+
+        <div id="pendingHint" class="notice warn hide"></div>
+
+        <div class="detail-grid">
+          <div>
+            <div class="thumb big" id="thumb"></div>
+            <div id="gallery" class="gallery"></div>
+          </div>
+
+          <div>
+            <div class="grid2">
+              <div class="card mini">
+                <div class="label">국가/지역</div>
+                <div id="loc">-</div>
+              </div>
+              <div class="card mini">
+                <div class="label">가격</div>
+                <div class="row between">
+                  <div id="priceHex">-</div>
+                  <div class="muted small">HEX</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card mini">
+              <div class="label">설명</div>
+              <div class="muted" id="desc">-</div>
+            </div>
+
+            <div class="card mini">
+              <div class="label">참여신청</div>
+              <div class="row gap">
+<button class="btn" id="btnPay">HEX 결제</button>
+              </div>
+
+              <div id="payStepBox" class="paybox"></div>
+              <div class="muted small" id="payMsg"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="row between">
+          <h2 class="h2">리뷰</h2>
+          <a class="btn btn-ghost" href="./me.html">내 결제내역</a>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <div class="label">별점</div>
+            <select id="rating" class="input">
+              <option value="5">5</option>
+              <option value="4">4</option>
+              <option value="3">3</option>
+              <option value="2">2</option>
+              <option value="1">1</option>
+            </select>
+          </div>
+          <div>
+            <div class="label">한줄평</div>
+            <input id="reviewText" class="input" placeholder="후기 작성" />
+          </div>
+        </div>
+
+        <div class="row gap">
+          <button class="btn btn-ghost" id="btnReview">리뷰 등록</button>
+          <span class="muted small" id="reviewMsg"></span>
+        </div>
+
+        <div class="divider"></div>
+        <div id="reviewList" class="cards"></div>
+      </section>
+    </main>
+
+    <!-- 수정 모달 (오프체인 저장/보완 + 이미지 URL 최대 10개) -->
+      <div class="edit-overlay hide" id="editModalBackdrop">
+        <div class="edit-modal">
+          <!-- 헤더 -->
+          <div class="edit-modal-header">
+            <div class="row gap">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              <h2 class="h2">상품 수정</h2>
+            </div>
+            <button class="edit-close-btn" id="btnCloseEdit" type="button" title="닫기">&times;</button>
+          </div>
+
+          <!-- 온체인 정보 배지 -->
+          <div class="edit-onchain-badge" id="editOnchainInfo"></div>
+
+          <!-- 스크롤 영역 -->
+          <div class="edit-modal-body">
+            <!-- 섹션 1: 기본 정보 -->
+            <div class="edit-section">
+              <div class="edit-section-title">기본 정보</div>
+              <div class="grid2">
+                <div class="edit-field">
+                  <label class="edit-label" for="eTitle">제목 <span class="edit-required">*</span></label>
+                  <input class="input" id="eTitle" placeholder="상품명을 입력하세요" />
+                </div>
+                <div class="edit-field">
+                  <label class="edit-label" for="eSummary">요약 <span class="edit-required">*</span></label>
+                  <input class="input" id="eSummary" placeholder="한 줄 요약 (목록에 표시)" />
+                </div>
+              </div>
+              <div class="grid2">
+                <div class="edit-field">
+                  <label class="edit-label" for="eCountry">국가 <span class="edit-required">*</span></label>
+                  <input class="input" id="eCountry" placeholder="예: 베트남" />
+                </div>
+                <div class="edit-field">
+                  <label class="edit-label" for="eRegion">지역 <span class="edit-required">*</span></label>
+                  <input class="input" id="eRegion" placeholder="예: 하노이" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 섹션 2: 상세 설명 -->
+            <div class="edit-section">
+              <div class="edit-section-title">상세 설명 <span class="edit-required">*</span></div>
+              <textarea class="input" id="eDesc" rows="8" placeholder="프로그램 내용, 일정, 포함 사항 등을 상세히 입력하세요"></textarea>
+              <div class="edit-char-count muted small" id="eDescCount">0자</div>
+            </div>
+
+            <!-- 섹션 3: 이미지 -->
+            <div class="edit-section">
+              <div class="edit-section-title">이미지</div>
+
+              <div class="edit-field">
+                <label class="edit-label" for="eThumb">대표 이미지 URL</label>
+                <div class="edit-thumb-row">
+                  <input class="input" id="eThumb" placeholder="https://... (비워두면 첫 번째 사진이 대표 이미지)" />
+                  <div class="edit-thumb-preview" id="eThumbPreview">
+                    <span class="muted small">미리보기</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row between" style="margin-top:12px;">
+                <div class="edit-label">사진 URL <span class="muted small">(최대 10개)</span></div>
+                <button class="btn btn-sm btn-ghost" id="btnAddEImage" type="button">+ URL 추가</button>
+              </div>
+              <div id="eImagesWrap" class="imgurl-list"></div>
+            </div>
+          </div>
+
+          <!-- 푸터 -->
+          <div class="edit-modal-footer">
+            <div class="edit-msg" id="editMsg"></div>
+            <div class="row gap">
+              <button class="btn btn-ghost" id="btnCloseEdit2" type="button">취소</button>
+              <button class="btn" id="btnEditSave" type="button">
+                <span id="btnEditSaveText">저장하기</span>
+                <span id="btnEditSaveLoading" class="hide">저장 중...</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="site-footer"></div>
+  </div>
+</body>
+</html>

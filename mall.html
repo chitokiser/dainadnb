@@ -1,0 +1,108 @@
+<!-- /bootcamp.html -->
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Daina · 패쇄몰</title>
+
+  <link rel="stylesheet" href="./assets/css/app.css"/>
+  <script defer src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script defer src="./assets/js/config.js"></script>
+  <script defer src="./assets/js/firebase.js"></script>
+  <script defer src="./assets/js/wallet.js"></script>
+  <script defer src="./assets/js/platform.js"></script>
+  <script defer src="./assets/js/ui-pay.js"></script>
+  <script defer src="./assets/js/partials.js"></script>
+
+  <script defer src="./assets/js/fixedCatalog.js"></script>
+  <script defer src="./assets/js/pages/mallFixedPage.js"></script>
+</head>
+<body>
+  <div class="page">
+    <div id="site-header"></div>
+
+    <main class="main">
+      <section class="card" style="padding:16px;">
+        <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+          <div>
+            <div style="font-size:18px;font-weight:700;">패쇄몰</div>
+            <div style="opacity:.75;font-size:13px;">온체인 ID 7~40 상품만 표시합니다.</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-ghost" id="btnReload" type="button">새로고침</button>
+            <button class="btn" id="btnOpenCreate" type="button">상품등록</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="productsGrid" class="fx-grid" style="margin-top:12px;"></section>
+    </main>
+
+    <div id="site-footer"></div>
+  </div>
+
+  <!-- 공통 상품등록 모달 -->
+  <div id="createModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:9999;">
+    <div class="card" style="max-width:920px; margin:6vh auto; padding:16px; width:calc(100% - 24px);">
+      <div style="display:flex; justify-content:space-between; gap:10px; align-items:center;">
+        <div style="font-size:16px; font-weight:700;">상품 등록</div>
+        <button class="btn btn-ghost" id="btnCloseCreate" type="button">닫기</button>
+      </div>
+
+      <form id="createForm" style="margin-top:12px; display:grid; gap:10px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div>
+            <div style="opacity:.8; font-size:12px; margin-bottom:6px;">상품명(온체인 · 변경불가)</div>
+            <input class="input" id="fOnchainName" placeholder="예: Daina Bootcamp" />
+          </div>
+          <div>
+            <div style="opacity:.8; font-size:12px; margin-bottom:6px;">상품명(웹 표시 · 수정가능)</div>
+            <input class="input" id="fTitle" placeholder="예: AI 패쇄몰 4주 실전" />
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+          <div>
+            <div style="opacity:.8; font-size:12px; margin-bottom:6px;">가격(HEX)</div>
+            <input class="input" id="fPrice" placeholder="예: 15000" inputmode="decimal" />
+          </div>
+          <div>
+            <div style="opacity:.8; font-size:12px; margin-bottom:6px;">수당비율(%)</div>
+            <input class="input" id="fCommission" placeholder="예: 20" inputmode="numeric" />
+          </div>
+          <div>
+            <div style="opacity:.8; font-size:12px; margin-bottom:6px;">국가/도시</div>
+            <div style="display:flex; gap:8px;">
+              <input class="input" id="fCountry" placeholder="국가" />
+              <input class="input" id="fCity" placeholder="도시" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="opacity:.8; font-size:12px; margin-bottom:6px;">상세설명</div>
+          <textarea class="input" id="fDesc" rows="6" placeholder="설명 입력" style="resize:vertical;"></textarea>
+        </div>
+
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <div style="opacity:.8; font-size:12px;">이미지 URL (최대 10개)</div>
+            <button class="btn btn-ghost" type="button" id="btnAddUrl">URL 추가</button>
+          </div>
+          <div id="imageUrlsBox"></div>
+        </div>
+
+        <div style="display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap;">
+          <div id="createMsg" style="opacity:.85; font-size:13px;"></div>
+          <button class="btn" type="submit">등록</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

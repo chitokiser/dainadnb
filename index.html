@@ -1,0 +1,131 @@
+<!-- /index.html -->
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0f1220" />
+  <title>Daina · 디지털노머드</title>
+
+  <link rel="icon" type="image/png" href="./assets/images/daina.png" />
+  <link rel="stylesheet" href="./assets/css/app.css" />
+
+  <script defer src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script defer src="./assets/js/config.js"></script>
+    <script defer src="./assets/js/firebase.js"></script>
+<script defer src="./assets/js/wallet.js"></script>
+  <script defer src="./assets/js/platform.js"></script>
+  <script defer src="./assets/js/ui-pay.js"></script>
+  <script defer src="./assets/js/partials.js"></script>
+
+  <script  defer src="./assets/js/indexPage.js"></script>
+</head>
+<body>
+  <div class="page">
+    <div id="site-header"></div>
+
+    <main class="main">
+      <section class="hero card">
+        <div class="hero-grid">
+          <div>
+            <h1 class="h1">Daina 디지털노머드</h1>
+            <p class="muted">지갑 연결 → 멘토 입력 가입 → HEX 결제 → 참여/마켓팅 자동화 이용</p>
+            <div class="row gap">
+              <a class="btn" href="./bootcamp.html">디지털노머드 보기</a>
+              <a class="btn btn-ghost" href="./automation.html">마켓팅 자동화 보기</a>
+            </div>
+
+            <div class="card mini" id="memberGate">
+              <div class="row between">
+                <div>
+                  <div class="label">내 상태</div>
+                  <div class="mono" id="meState">지갑 미연결</div>
+                </div>
+                <button class="btn btn-sm" id="btnConnect">지갑연결</button>
+              </div>
+
+              <div class="divider"></div>
+
+              <div id="registerBox" class="hide">
+                <div class="label">멘토 주소 입력 후 회원가입 (레벨1)</div>
+                <div class="row gap">
+                  <input id="mentorInput" class="input" placeholder="0x..." />
+                  <button class="btn" id="btnRegister">회원가입</button>
+                </div>
+                <div class="row gap top" style="flex-wrap:wrap">
+                  <button class="btn btn-ghost btn-sm" id="btnMentorDefault">dainaBank 자동 입력</button>
+                  <p class="muted small">최초 멘토는 dainaBank 주소를 입력하면 됩니다.</p>
+                </div>
+              </div>
+
+              <div id="memberBox" class="hide">
+                <div class="grid2">
+                  <div>
+                    <div class="label">레벨</div>
+                    <div id="meLevel">-</div>
+                  </div>
+                  <div>
+                    <div class="label">멘토</div>
+                    <div class="mono" id="meMentor">-</div>
+                  </div>
+                  <div>
+                    <div class="label">EXP</div>
+                    <div id="meExp">-</div>
+                  </div>
+                  <div>
+                    <div class="label">포인트</div>
+                    <div id="mePoint">-</div>
+                  </div>
+                </div>
+                <div class="row gap">
+                  <a class="btn btn-ghost" href="./me.html">내정보</a>
+                  <a class="btn btn-ghost" href="./admin.html">관리자</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+         
+      </section>
+
+      <section class="section">
+        <div class="row between">
+          <h2 class="h2">공지사항</h2>
+          <a class="link" href="./about.html">소개</a>
+        </div>
+        <div id="noticeList" class="list"></div>
+        <button id="btnMoreNotice" class="btn btn-ghost" style="width:100%; margin-top:10px; display:none;">더보기</button>
+      </section>
+
+      <section class="section">
+        <div class="row between">
+          <h2 class="h2">거래상품list</h2>
+          <a class="link" href="./bootcamp.html">전체 보기</a>
+        </div>
+        <div id="bootcampList" class="cards"></div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <!-- Notice Modal -->
+    <div id="noticeModal" class="modal hide">
+      <div class="modal-backdrop"></div>
+      <div class="modal-card card">
+        <div style="padding:18px; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between;">
+          <h2 class="h2" id="noticeModalTitle">공지사항</h2>
+          <button id="noticeModalClose" style="border:none; background:none; color:var(--muted); font-size:24px; cursor:pointer;">✕</button>
+        </div>
+        <div style="padding:18px; max-height:60vh; overflow-y:auto;">
+          <div id="noticeModalContent" style="white-space:pre-wrap; line-height:1.8; color:var(--text);"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

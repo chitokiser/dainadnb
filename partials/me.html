@@ -1,0 +1,128 @@
+<!-- /me.html -->
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Daina · 내정보</title>
+
+  <link rel="stylesheet" href="./assets/css/app.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script defer src="./assets/js/config.js"></script>
+  <script defer src="./assets/js/firebase.js"></script>
+  <script defer src="./assets/js/wallet.js"></script>
+  <script defer src="./assets/js/platform.js"></script>
+  <script defer src="./assets/js/partials.js"></script>
+
+  <script  defer src="./assets/js/mePage.js"></script>
+</head>
+<body>
+  <div class="page">
+    <div id="site-header"></div>
+
+    <main class="main">
+      <section class="card">
+        <div class="row between">
+          <h1 class="h1">내정보</h1>
+          <div class="row gap">
+            <button class="btn btn-ghost" id="btnConnect">지갑연결</button>
+            <a class="btn btn-ghost" href="./bootcamp.html">디지털노머드</a>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="grid2">
+          <div class="card mini">
+            <div class="label">내 지갑주소</div>
+            <div class="mono" id="addr">-</div>
+          </div>
+          <div class="card mini">
+            <div class="label">멘토</div>
+            <div class="mono" id="mentor">-</div>
+          </div>
+        </div>
+
+        <div id="memberArea" class="hide">
+          <div class="grid2 top">
+            <div class="card mini">
+              <div class="label">레벨</div>
+              <div class="row between">
+                <div id="level">-</div>
+                <button class="btn btn-ghost" id="btnLevelUp">레벨업</button>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" id="expBar" style="width:0%"></div>
+              </div>
+              <div class="muted small" id="expText">EXP -</div>
+            </div>
+
+            <div class="card mini">
+              <div class="label">포인트(인출 가능)</div>
+              <div class="row between">
+                <div id="point">-</div>
+                <button class="btn btn-ghost" id="btnWithdraw">포인트 인출</button>
+              </div>
+              <div class="muted small">인출금액(HEX, 비우면 전액)</div>
+              <input class="input" id="wdAmount" placeholder="예: 10" />
+              <div class="muted small top" id="wdMsg"></div>
+            </div>
+          </div>
+
+          <div class="grid2 top">
+            <div class="card mini">
+              <div class="label">누적 인출(HEX)</div>
+              <div id="withdrawn">-</div>
+            </div>
+            <div class="card mini">
+              <div class="label">누적 수령 HEX(등록자 정산)</div>
+              <div id="receivedHexTotal">-</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="joinArea" class="hide">
+          <div class="notice warn">
+            멤버가 아닙니다. 멘토 주소를 입력하고 회원가입하세요. (멘토는 레벨4+ 필요, 최초 멘토는 dainaBank)
+          </div>
+
+          <div class="grid2 top">
+            <div>
+              <div class="label">멘토 주소</div>
+              <input class="input mono" id="mentorAddr" placeholder="0x..." />
+            </div>
+            <div class="row gap" style="align-items:flex-end">
+              <button class="btn" id="btnRegister">멤버되기</button>
+              <span class="muted small" id="regMsg"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="row between">
+          <h2 class="h2">결제내역</h2>
+          <div class="muted small">Firestore purchases</div>
+        </div>
+        <div class="divider"></div>
+        <div id="purchaseList" class="cards"></div>
+      </section>
+
+      <section class="card">
+        <div class="row between">
+          <h2 class="h2">마켓팅 자동화 주문</h2>
+          <div class="muted small">Firestore automation_orders</div>
+        </div>
+        <div class="divider"></div>
+        <div id="autoOrders" class="cards"></div>
+      </section>
+    </main>
+
+    <div id="site-footer"></div>
+  </div>
+</body>
+</html>
